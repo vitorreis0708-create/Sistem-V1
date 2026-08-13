@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <title>Caminho do Louco</title>
+
+  <!-- PWA -->
+  <meta name="description" content="Sua jornada RPG de hábitos começa agora." />
+  <meta name="theme-color" content="#05020d" />
+  <link rel="manifest" href="manifest.json" />
+
+  <!-- iOS PWA support -->
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="C. do Louco" />
+  <link rel="apple-touch-icon" href="icon-192.png" />
+
+  <!-- Icons -->
+  <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png" />
+  <link rel="icon" type="image/png" sizes="512x512" href="icon-512.png" />
+
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <div id="app" class="app">
+
+    <!-- ONBOARDING -->
+    <section id="screen-onboarding" class="screen active">
+      <div class="onboard-wrap">
+        <div class="logo-badge" id="login-logo">🌙</div>
+        <h1 class="onboard-title">CAMINHO<br/>DO LOUCO</h1>
+        <p class="onboard-sub">Sua jornada RPG<br/>começa agora.</p>
+
+        <form id="onboard-form" class="onboard-form">
+          <div class="field">
+            <label>Nome do personagem</label>
+            <input id="ob-name" type="text" maxlength="20" placeholder="Seu nome" autocomplete="off" required />
+          </div>
+
+          <div class="field">
+            <label>Escolha sua classe</label>
+            <div id="ob-classes" class="class-grid"></div>
+          </div>
+
+          <div class="field">
+            <label>Escolha seu avatar</label>
+            <div id="ob-avatars" class="avatar-row"></div>
+          </div>
+
+          <button type="submit" class="btn-primary" id="ob-start">Iniciar Jornada</button>
+        </form>
+      </div>
+    </section>
+
+    <!-- MAIN APP -->
+    <section id="screen-app" class="screen">
+      <div class="app-frame">
+
+        <!-- ============ INICIO ============ -->
+        <div id="tab-home" class="tab active"></div>
+
+        <!-- ============ MISSOES ============ -->
+        <div id="tab-missions" class="tab"></div>
+
+        <!-- ============ JORNADA (Atributos + Caminho) ============ -->
+        <div id="tab-journey" class="tab"></div>
+
+        <!-- ============ COLECAO (Inventario + Conquistas) ============ -->
+        <div id="tab-collection" class="tab"></div>
+
+        <!-- ============ PERFIL (Estatisticas + Historico + Config) ============ -->
+        <div id="tab-profile" class="tab"></div>
+
+      </div>
+
+      <nav class="bottom-nav" id="bottom-nav">
+        <button class="nav-btn active" data-tab="home"><span class="nav-ico">⭐</span><span>Início</span></button>
+        <button class="nav-btn" data-tab="missions"><span class="nav-ico">⚔️</span><span>Missões</span></button>
+        <button class="nav-btn" data-tab="journey"><span class="nav-ico">🧬</span><span>Jornada</span></button>
+        <button class="nav-btn" data-tab="collection"><span class="nav-ico">🎒</span><span>Coleção</span></button>
+        <button class="nav-btn" data-tab="profile"><span class="nav-ico">📊</span><span>Perfil</span></button>
+      </nav>
+    </section>
+
+    <!-- ============ MODAL ============ -->
+    <div id="modal-scrim" class="scrim hidden"></div>
+    <div id="modal" class="modal hidden"></div>
+
+    <!-- TOAST -->
+    <div id="toast" class="toast"></div>
+  </div>
+
+  <script type="module" src="notifications.js"></script>
+  <script type="module" src="game.js"></script>
+  <script type="module" src="ui.js"></script>
+
+  <script>
+    // Registro do Service Worker (funcionamento offline + instalação)
+    if ('serviceWorker' in navigator) {
+      window.addEventListener('load', () => {
+        navigator.serviceWorker.register('service-worker.js').catch((err) => {
+          console.warn('Falha ao registrar o Service Worker:', err);
+        });
+      });
+    }
+  </script>
+</body>
+</html>
